@@ -1,0 +1,161 @@
+# ==============================================================================
+# DemoDrive - Root .gitignore
+# Multi-Tier Cloud Storage & Automated Backup Vault
+# (Spring Boot Java 17+, React/Vite, PostgreSQL/Docker, AWS Infrastructure)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. SECRETS, CREDENTIALS & ENVIRONMENT CONFIGURATIONS
+# ------------------------------------------------------------------------------
+# Environment variable files
+.env
+.env.*
+!.env.example
+*.env
+backend.env
+
+# AWS credentials, configuration files, and CLI session caches
+.aws/
+credentials
+config
+aws-credentials*
+
+# Private keys, certificates, keystores, and credentials
+*.pem
+*.key
+*.p12
+*.jks
+*.cer
+*.crt
+*.pfx
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+
+# ------------------------------------------------------------------------------
+# 2. JAVA / MAVEN / SPRING BOOT
+# ------------------------------------------------------------------------------
+# Compiled class files & packages
+*.class
+*.war
+*.ear
+*.nar
+*.rar
+
+# Maven build outputs
+target/
+backend/target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Spring Boot & Java logs / crash dumps
+*.log
+*.log.*
+logs/
+backend/logs/
+hs_err_pid*
+replay_pid*
+
+# Package Archives (exclude application jars, allow maven wrapper scripts)
+*.jar
+!mvnw
+!mvnw.cmd
+!backend/mvnw
+!backend/mvnw.cmd
+
+# ------------------------------------------------------------------------------
+# 3. NODE / REACT / VITE FRONTEND
+# ------------------------------------------------------------------------------
+# Dependencies
+node_modules/
+frontend/node_modules/
+.pnp
+.pnp.js
+
+# Build and distribution directories
+dist/
+frontend/dist/
+build/
+frontend/build/
+out/
+
+# Vite caches
+.vite/
+frontend/.vite/
+
+# Local env / testing overrides
+*.local
+.env.local
+.env.*.local
+
+# NPM / Yarn / PNPM debug and execution logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ------------------------------------------------------------------------------
+# 4. IDE, EDITORS & OPERATING SYSTEM FILES
+# ------------------------------------------------------------------------------
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Visual Studio Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# Eclipse
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+
+# macOS metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows metadata & thumbnails
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+
+# ------------------------------------------------------------------------------
+# 5. DOCKER & LOCAL DATABASE VOLUMES
+# ------------------------------------------------------------------------------
+# Docker compose override configurations
+docker-compose.override.yml
+docker-compose.override.yaml
+docker-compose.*.local.yml
+
+# Local PostgreSQL database volume data (when mapped to host filesystem)
+postgres_data/
+pgdata/
+data/
+db_data/
+/mnt/ebs-db/

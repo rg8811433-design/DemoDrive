@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: demodrive-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/demodrive}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  servlet:
+    multipart:
+      max-file-size: 12MB
+      max-request-size: 12MB
+      enabled: true
+
+server:
+  port: ${PORT:8080}
+
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+    expiration-ms: 86400000 # 24 hours
+  storage:
+    quota-limit-bytes: 10485760 # 10 MiB (10 * 1024 * 1024 bytes)
+    s3-bucket: ${APP_S3_BUCKET:demodrive-vault-bucket}
+    presigned-url-expiration-seconds: 60
+  aws:
+    region: ${AWS_REGION:us-east-1}
+  cors:
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173,http://localhost,http://127.0.0.1}
+
+logging:
+  level:
+    com.demodrive: INFO
+    org.springframework.security: WARN
